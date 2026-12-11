@@ -1,0 +1,38 @@
+.scroll-stack {
+  position: relative;
+  width: 100%;
+}
+.scroll-stack--window {
+  height: auto;
+  overflow: visible;
+}
+.scroll-stack--contained {
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+.scroll-stack__inner {
+  position: relative;
+  padding-inline: 0;
+}
+.scroll-stack__slot {
+  position: sticky;
+}
+.scroll-stack__end {}
+.scroll-stack-card {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 2rem;
+  border-radius: 20px;
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+.scroll-stack-card__shade {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #000;
+  opacity: var(--scroll-stack-dim, 0);
+  pointer-events: none;
+}
