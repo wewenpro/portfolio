@@ -63,7 +63,7 @@ export default function HeroSection({ info }) {
 
             <motion.p
               {...fadeUp(0.55)}
-              className="font-poppins text-plum/60 text-base md:text-lg leading-relaxed max-w-lg"
+              className="font-poppins text-plum/80 text-base md:text-lg leading-relaxed max-w-lg"
             >
               {intro}
             </motion.p>

@@ -53,13 +53,20 @@ function HeroLanyard({ info, visible }) {
     : null
 
   const { scrollY } = useScroll()
-  // Move up as user scrolls — gone by the time next section appears (~100vh)
-  // translateY goes from 0 to -110vh so the card fully exits the screen
   const y = useTransform(scrollY, [0, 600], [0, -window.innerHeight * 1.1])
-  // Also hide with display:none once fully scrolled past so it doesn't overlap at all
   const opacity = useTransform(scrollY, [500, 601], [1, 0])
 
-  if (!visible) return null
+  // Only show on large screens (lg = 1024px+)
+  const [isDesktop, setIsDesktop] = useState(false)
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)')
+    setIsDesktop(mq.matches)
+    const handler = (e) => setIsDesktop(e.matches)
+    mq.addEventListener('change', handler)
+    return () => mq.removeEventListener('change', handler)
+  }, [])
+
+  if (!visible || !isDesktop) return null
 
   return (
     <motion.div
@@ -76,7 +83,6 @@ function HeroLanyard({ info, visible }) {
         opacity,
       }}
     >
-      {/* pointer-events re-enabled on inner canvas so lanyard stays interactive */}
       <div style={{ width: '100%', height: '100%', pointerEvents: 'auto' }}>
         <Lanyard
           frontImage={photoUrl || '/card-front.png'}
@@ -98,7 +104,7 @@ function HeroLanyard({ info, visible }) {
           elasticity={0.5}
           breeze={0.3}
           interactive
-          intro
+          intro={false}
         />
       </div>
     </motion.div>
@@ -112,7 +118,7 @@ export default function App() {
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
     setPrefersReducedMotion(mq.matches)
-    if (mq.matches) setBubblePopped(true)
+    setBubblePopped(true)
   }, [])
 
   const { data: portfolioInfo } = useSanityQuery(portfolioInfoQuery)
@@ -133,13 +139,7 @@ export default function App() {
 
   return (
     <>
-      <CustomCursor isMagicWand={!bubblePopped && !prefersReducedMotion} />
-
-      <AnimatePresence>
-        {!bubblePopped && !prefersReducedMotion && (
-          <BubbleIntro onPopped={() => setBubblePopped(true)} />
-        )}
-      </AnimatePresence>
+      <CustomCursor isMagicWand={true} />
 
       {/* Lanyard fixed at top-right of viewport — strap genuinely starts from top:0 */}
       <HeroLanyard info={info} visible={showLanyard} />
