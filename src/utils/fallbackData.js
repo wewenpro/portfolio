@@ -40,7 +40,7 @@ export const fallbackSkills = [
   { _id: 's19', name: 'React',      category: 'software', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg', displayOrder: 5 },
   // Tools & Environment
   { _id: 's20', name: 'VS Code',      category: 'tools', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg', displayOrder: 1 },
-  { _id: 's21', name: 'Google Colab', category: 'tools', iconUrl: 'https://upload.wikimedia.org/wikipedia/commons/d/d0/Google_Colaboratory_SVG_Logo.svg', displayOrder: 2 },
+  { _id: 's21', name: 'Google Colab', category: 'tools', iconUrl: 'https://img.icons8.com/color/96/google-colab.png', displayOrder: 2 },
   { _id: 's22', name: 'GitHub',       category: 'tools', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg', displayOrder: 3 },
   { _id: 's23', name: 'Claude', category: 'tools', iconUrl: 'https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/claude-ai.svg', displayOrder: 4 },
 ]

@@ -228,10 +228,10 @@ export default function AboutSection({ info, experiences }) {
                         border: '1.5px solid rgba(232,197,211,0.4)',
                         boxShadow: '0 6px 24px rgba(117,68,95,0.1)',
                         borderRadius: 18,
-                        padding: '22px 24px',
-                        height: 190,
+                        padding: '20px 20px 24px',
+                        height: 'auto',
+                        minHeight: 160,
                         boxSizing: 'border-box',
-                        overflow: 'hidden',
                       }}
                     >
                       <div className="flex flex-col gap-2 h-full">
@@ -252,7 +252,7 @@ export default function AboutSection({ info, experiences }) {
                         )}
                         {exp.responsibilities?.length > 0 && (
                           <ul className="space-y-0.5 mt-1">
-                            {exp.responsibilities.slice(0, 2).map((r, ri) => (
+                            {exp.responsibilities.map((r, ri) => (
                               <li key={ri} className="font-poppins text-xs text-plum/60 flex items-start gap-1.5">
                                 <span className="text-dusty flex-shrink-0 text-xs">✦</span>{r}
                               </li>
