@@ -126,11 +126,11 @@ export default function CustomCursor({ isMagicWand = false }) {
       if (isClickable) {
         const dx = e.clientX - lastGlitterPos.current.x
         const dy = e.clientY - lastGlitterPos.current.y
-        if (Math.sqrt(dx * dx + dy * dy) > 8) {
+        if (Math.sqrt(dx * dx + dy * dy) > 14) {
           lastGlitterPos.current = { x: e.clientX, y: e.clientY }
           const id = glitterId.current++
           setGlitters((prev) => [
-            ...prev.slice(-30),
+            ...prev.slice(-15),
             { id, x: e.clientX, y: e.clientY },
           ])
         }
