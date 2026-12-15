@@ -26,8 +26,8 @@ const INFO_ITEMS = [
   {
     icon: Mail,
     label: 'Email',
-    value: 'floreine.santos.work@gmail.com',
-    href: 'mailto:floreine.santos.work@gmail.com',
+    value: 'floreinesantos.wen@gmail.com',
+    href: 'mailto:floreinesantos.wen@gmail.com',
   },
   {
     icon: Phone,
@@ -61,7 +61,7 @@ export default function ContactSection({ info }) {
   const [sent, setSent] = useState(false)
   const [sending, setSending] = useState(false)
 
-  const email = info?.email || 'floreine.santos.work@gmail.com'
+  const email = info?.email || 'floreinesantos.wen@gmail.com'
   const linkedin = info?.linkedinUrl || 'https://www.linkedin.com/in/floreine-santos-724215394/'
   const github = info?.githubUrl || 'https://github.com/loavv'
 
@@ -84,7 +84,7 @@ export default function ContactSection({ info }) {
     setSending(true)
     const subject = encodeURIComponent(`Portfolio Message from ${form.name}`)
     const body = encodeURIComponent(`Name: ${form.name}\nEmail: ${form.email}\n\nMessage:\n${form.message}`)
-    window.open(`mailto:floreine.santos.work@gmail.com?subject=${subject}&body=${body}`, '_blank')
+    window.open(`mailto:floreinesantos.wen@gmail.com?subject=${subject}&body=${body}`, '_blank')
     // Clear fields immediately and re-enable button
     setForm({ name: '', email: '', message: '' })
     setSending(false)

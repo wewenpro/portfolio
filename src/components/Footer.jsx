@@ -89,10 +89,10 @@ export default function Footer() {
             </h4>
             <ul className="flex flex-col gap-3">
               <li>
-                <a href="mailto:floreine.santos.work@gmail.com"
+                <a href="mailto:floreinesantos.wen@gmail.com"
                   className="flex items-center gap-2.5 font-poppins text-sm text-white/55 hover:text-white transition-colors group">
                   <span className="text-dusty/70 group-hover:text-dusty transition-colors"><MailIcon /></span>
-                  floreine.santos.work@gmail.com
+                  floreinesantos.wen@gmail.com
                 </a>
               </li>
               <li>

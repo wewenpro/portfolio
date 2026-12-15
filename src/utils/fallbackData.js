@@ -7,7 +7,7 @@ export const fallbackPortfolioInfo = {
   greeting: "Hello, I'm",
   shortIntroduction:
     'I explore data through analytics and machine learning to uncover meaningful patterns, generate insights, and support smarter decisions.',
-  email: 'floreine.santos.work@gmail.com',
+  email: 'floreinesantos.wen@gmail.com',
   linkedinUrl: 'https://www.linkedin.com/in/floreine-santos-724215394/',
   githubUrl: 'https://github.com/loavv',
   education: 'Bachelor of Science in Computer Science, Major in Data Science',
